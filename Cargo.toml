@@ -1,0 +1,10 @@
+[package]
+name = "authz-graph-poc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+cedar-policy = { version = "=4.15.0", default-features = false, optional = true }
+
+[features]
+cedar-policy = ["dep:cedar-policy"]

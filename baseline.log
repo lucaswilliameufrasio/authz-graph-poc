@@ -1,0 +1,7 @@
+move 100000 nodes: 5.699 ms
+cedar depth=1 prepare_ms=0.013 ready_ns=1876.84
+cedar depth=10 prepare_ms=0.043 ready_ns=1990.03
+cedar depth=100 prepare_ms=2.111 ready_ns=2097.58
+cedar depth=300 prepare_ms=17.915 ready_ns=1961.86
+cedar depth=1000 prepare_ms=185.386 ready_ns=1779.47
+peak_kib 1447652
