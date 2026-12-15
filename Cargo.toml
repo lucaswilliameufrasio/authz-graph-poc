@@ -8,3 +8,6 @@ cedar-policy = { version = "=4.15.0", default-features = false, optional = true 
 
 [features]
 cedar-policy = ["dep:cedar-policy"]
+
+[dev-dependencies]
+roaring = "=0.12.0"

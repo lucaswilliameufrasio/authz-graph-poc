@@ -1,5 +1,32 @@
 # PoC: autorização por herança em grafo
 
+## Segunda rodada: snapshots
+
+`cargo run --release --locked --example snapshots` executa a experiência
+separada em `examples/snapshots.rs`. Para incluir seus testes:
+`cargo test --release --locked --all-targets --all-features`.
+Os números originais abaixo e `source.sha256` correspondem ao commit
+`0396a228232d2d38f7406e082bfeccc0146be56b`, anterior à dependência Roaring.
+
+Um escritor alterna 40 vezes a proibição de uma capacidade entre um milhão
+de IDs contíguos compartilhados por 100 mil nós. Oito leitores conferem a
+decisão contra a versão capturada. O p99 amostra uma a cada 32 leituras
+(captura sob RwLock e decisão). O escritor prepara fora do lock e troca um
+Arc sob exclusão; a medição inclui copiar os vetores de referências, recalcular
+e publicar, mas exclui gerar a regra e liberar a versão antiga. Versões antigas
+já capturadas continuam legíveis. O teste não simula clientes remotos.
+
+Roaring adapta a representação por bloco. A topologia é fixa, com pais
+numerados antes dos filhos. A heurística passa de fila ordenada para varredura
+quando há pelo menos 128 pendências e elas cobrem ao menos 1/16 do sufixo.
+Ela ainda não foi calibrada em dados reais. A explicação busca um caminho
+mínimo até a proibição vencedora ou, na ausência dela, até a concessão.
+Sem caminho aplicável o resultado é negar. A estrutura compartilha regras
+iguais em ramos sem exceções; um milhão de direitos diferentes por nó teria
+custo distinto. Resultados locais em `snapshots.log`.
+
+## Primeira rodada: máscaras fixas
+
 ```sh
 cargo test --locked --release --all-features
 cargo run --locked --release --all-features -- --large

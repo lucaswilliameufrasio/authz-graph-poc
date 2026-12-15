@@ -1,0 +1,2 @@
+readers=8 nodes=100000 reads=11304786 seconds=1.1406 reads_per_s=9910956 sampled_p99_ns=1713 dense_switches=40 write_median_us=28562 write_max_us=42632
+allow path: Some([99999, 24999, 6249, 1562, 390, 97, 24, 5, 1, 0])
